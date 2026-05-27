@@ -1,0 +1,22 @@
+body{
+    background: #f4f7fb;
+}
+
+.card-custom{
+    border-radius: 18px;
+    border: none;
+}
+
+.table{
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.btn{
+    border-radius: 10px;
+}
+
+h1{
+    font-weight: bold;
+}

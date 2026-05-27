@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4 card-custom">
+
+    <h2>Nuevo Médico</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label>Nombre</label>
+
+            <input type="text"
+                   name="nombre"
+                   class="form-control"
+                   required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Especialidad</label>
+
+            <input type="text"
+                   name="especialidad"
+                   class="form-control"
+                   required>
+
+        </div>
+
+        <button class="btn btn-success">
+            Guardar
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

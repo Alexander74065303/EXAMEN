@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4 card-custom">
+
+    <h2>Nueva Cita</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Fecha</label>
+            <input type="date"
+                   name="fecha"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Hora</label>
+            <input type="time"
+                   name="hora"
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="mb-3">
+
+            <label>Médico</label>
+
+            <select name="medico_id"
+                    class="form-control">
+
+                {% for medico in medicos %}
+
+                <option value="{{ medico.id }}">
+                    {{ medico.nombre }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Paciente</label>
+
+            <select name="paciente_id"
+                    class="form-control">
+
+                {% for paciente in pacientes %}
+
+                <option value="{{ paciente.id }}">
+                    {{ paciente.nombre }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-success">
+            Guardar
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

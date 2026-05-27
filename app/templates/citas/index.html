@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4 card-custom">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h1>Citas Médicas</h1>
+
+        <a href="/citas/crear"
+           class="btn btn-primary">
+
+            + Nueva Cita
+        </a>
+
+    </div>
+
+    <table class="table table-hover">
+
+        <thead class="table-info">
+
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Médico</th>
+            <th>Paciente</th>
+            <th>Acciones</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for cita in citas %}
+
+        <tr>
+
+            <td>{{ cita.id }}</td>
+            <td>{{ cita.fecha }}</td>
+            <td>{{ cita.hora }}</td>
+            <td>{{ cita.medico.nombre }}</td>
+            <td>{{ cita.paciente.nombre }}</td>
+
+            <td>
+
+                <a href="/citas/editar/{{ cita.id }}"
+                   class="btn btn-warning btn-sm">
+
+                    Editar
+                </a>
+
+                <a href="/citas/eliminar/{{ cita.id }}"
+                   class="btn btn-danger btn-sm">
+
+                    Eliminar
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
